@@ -67,9 +67,9 @@
   .nav-links a { font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase; color: var(--white-dim); text-decoration: none; transition: color 0.25s; }
   .nav-links a:hover, .nav-links a.active { color: var(--red); }
   #hamburger { display: none; background: none; border: none; color: var(--white); font-size: 1.6rem; cursor: pointer; padding: 0.4rem 0.8rem; line-height: 1; }
-  @media (max-width: 600px) {
+  @media (max-width: 1279px) {
     #hamburger { display: block; }
-    .nav-links { display: none !important; flex-direction: column !important; position: absolute; top: 100%; left: 0; right: 0; background: rgba(10,10,10,0.99); border-top: 1px solid rgba(200,16,46,0.3); padding: 0.5rem 0 1rem; z-index: 799; }
+    .nav-links { display: none !important; flex-direction: column !important; max-height: calc(100vh - 4.6rem); overflow-y: auto; position: absolute; top: 100%; left: 0; right: 0; background: rgba(10,10,10,0.99); border-top: 1px solid rgba(200,16,46,0.3); padding: 0.5rem 0 1rem; z-index: 799; }
     .nav-links.nav-open { display: flex !important; }
     .nav-links li { text-align: center; padding: 0.55rem 0; }
     .nav-links a { font-size: 0.8rem; letter-spacing: 0.18em; }
@@ -120,6 +120,15 @@
   .contact-body { font-size: 1rem; font-style: italic; line-height: 1.8; color: var(--white-dim); margin-bottom: 2rem; }
   .email-link { display: inline-block; font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; color: var(--red); text-decoration: none; border-bottom: 1px solid var(--red-dim); padding-bottom: 0.15rem; transition: color 0.25s, border-color 0.25s; }
   .email-link:hover { color: #ff6680; border-color: var(--red); }
+  .home-link { display: inline-block; font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: var(--white); text-decoration: none; border-bottom: 1px solid var(--red); padding-bottom: 0.1rem; margin-bottom: 1.8rem; transition: color 0.2s; }
+  .home-link:hover { color: #ff6680; }
+  /* BACK TO TOP */
+  #to-top { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 700; min-width: 46px; min-height: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(10,10,10,0.92); border: 1px solid var(--red); color: var(--white); font-family: 'Barlow Condensed', sans-serif; font-size: 0.68rem; letter-spacing: 0.16em; text-indent: 0.16em; text-transform: uppercase; text-decoration: none; line-height: 1.15; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s, background 0.25s; }
+  #to-top span { font-size: 1rem; text-indent: 0; line-height: 1; }
+  #to-top.show { opacity: 1; visibility: visible; }
+  #to-top:hover, #to-top:focus-visible { background: var(--red); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
   /* FOOTER */
   footer { background: var(--black); border-top: 1px solid rgba(200,16,46,0.12); padding: 2rem; text-align: center; }
   .foot-logo { font-family: 'Special Elite', cursive; font-size: 1rem; color: var(--white-faint); margin-bottom: 0.4rem; }
@@ -153,6 +162,44 @@
   .gc-btn { margin-top: clamp(0.8rem, 3vw, 1.5rem); background: var(--red); color: var(--white); font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; padding: 0.6rem 1.1rem; }
   #gc-play:hover .gc-btn { background: #e8132f; }
   .gc-note { font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 300; letter-spacing: 0.05em; line-height: 1.6; color: var(--white-dim); max-width: 560px; }
+  [id^="venue-"], [id^="press-"], [id^="oral-c"], [id^="rec-"] { scroll-margin-top: 6rem; }
+  /* CLIPPINGS AND ALBUM COVERS */
+  .clip a { display: block; text-decoration: none; cursor: zoom-in; }
+  .clip img, .vr-covers img { display: block; width: 100%; height: auto; border: 1px solid rgba(200,16,46,0.3); transition: border-color 0.25s; }
+  .clip a:hover img, .vr-covers a:hover img { border-color: var(--red); }
+  #venues .has-clip .clip { flex: 0 1 300px; margin-top: 0.6rem; }
+  .clip-pair { display: flex; gap: 1.2rem; align-items: flex-start; margin-top: 1rem; max-width: 460px; }
+  .clip-pair .clip:first-child { flex: 2.05; } .clip-pair .clip:last-child { flex: 1.01; }
+  .gc-clip { max-width: 360px; margin: 0 0 1.8rem; }
+  .vr-covers { display: flex; flex-wrap: wrap; gap: 1.4rem; align-items: flex-start; padding: 0.6rem 1.8rem 1.4rem; }
+  .vr-covers figure { flex: 0 1 200px; min-width: 0; }
+  .vr-covers a { display: block; cursor: zoom-in; }
+  .vr-covers figcaption { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; letter-spacing: 0.05em; line-height: 1.5; color: var(--white-dim); margin-top: 0.6rem; }
+  .vr-official { padding-bottom: 0; } .vr-official:last-child { padding-bottom: 1.6rem; }
+  @media (max-width: 600px) { .vr-covers figure { flex: 0 1 calc(50% - 0.7rem); } }
+  @media (min-width: 900px) {
+    #venues .has-clip { flex-wrap: nowrap; align-items: flex-start; }
+    #venues .has-clip .vr-person-name { flex: 0 0 215px; min-width: 0; }
+    #venues .has-clip .arch-when { flex: 0 0 100px; min-width: 0; line-height: 1.7; }
+    #venues .has-clip .vr-person-role { flex: 1 1 0; }
+    #venues .has-clip .clip { flex: 0 0 245px; margin: 0 0 0 0.6rem; }
+    .gc-clip { float: right; width: 340px; margin: 0.5rem 0 1.4rem 2.2rem; }
+    .gc-video { clear: both; }
+  }
+  .art-grid .zoom { display: block; cursor: zoom-in; }
+  .rights-notice { margin-top: 2.2rem; font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; font-weight: 300; letter-spacing: 0.04em; line-height: 1.65; color: var(--white-dim); }
+  .rights-notice strong { color: var(--white); font-weight: 500; }
+
+  /* ENLARGE */
+  #viewer { display: none; position: fixed; inset: 0; z-index: 9000; background: rgba(10,10,10,0.97); flex-direction: column; }
+  #viewer.open { display: flex; }
+  .vw-bar { display: flex; justify-content: flex-end; gap: 0.7rem; padding: 0.8rem 1rem; }
+  .vw-bar button { min-height: 44px; padding: 0 1.1rem; background: none; border: 1px solid var(--red); color: var(--white); font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+  .vw-bar button:hover, .vw-bar button:focus-visible { background: var(--red); }
+  .vw-stage { flex: 1; min-height: 0; overflow: auto; display: flex; padding: 0 1rem; -webkit-overflow-scrolling: touch; }
+  .vw-stage img { margin: auto; display: block; flex: none; cursor: zoom-in; }
+  .vw-stage.big img { cursor: zoom-out; }
+  #vw-cap { padding: 0.8rem 1rem 1.1rem; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; letter-spacing: 0.04em; line-height: 1.5; color: var(--white-dim); }
   .art-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
   .art-grid img { width: 100%; display: block; filter: grayscale(100%) contrast(1.1) brightness(0.8); }
   .art-grid figcaption { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; font-weight: 300; letter-spacing: 0.06em; line-height: 1.6; color: var(--white-dim); margin-top: 0.7rem; }
@@ -169,12 +216,13 @@
   }
 </style>
 </head>
-<body>
+<body id="top">
 
 <nav id="mainNav">
   <a href="index.html" class="nav-logo">Bob <span>Graf</span></a>
   <button id="hamburger" aria-label="Open menu" onclick="document.querySelector('.nav-links').classList.toggle('nav-open')">&#9776;</button>
   <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
     <li><a href="index.html#about">About</a></li>
     <li><a href="index.html#timeline">Timeline</a></li>
     <li><a href="index.html#gallery">Gallery</a></li>
@@ -200,6 +248,7 @@
 <!-- PAGE HEADER -->
 <div class="page-header">
   <div class="page-header-inner arch-inner">
+    <a href="index.html" class="home-link">&larr; Home</a>
     <div class="sec-label">Bob Graf Music Archive</div>
     <h1 class="page-title">Historical <em>Archives</em></h1>
     <p class="page-intro">Explore the historical documents, contemporary accounts, photographs and firsthand recollections that preserve the life and musical legacy of St. Louis jazz saxophonist Bob Graf.</p>
@@ -238,8 +287,19 @@
       </div>
     </li>
 
-    <li class="src-item">
+    <li class="src-item" id="press-battle-of-jazz">
       <div class="src-num">03</div>
+      <div class="src-body">
+        <div class="src-title">"Battle of Jazz" To Be Presented March 30</div>
+        <div class="src-pub">Westminster College student publication, Fulton, Missouri &nbsp;·&nbsp; March 1955 &nbsp;·&nbsp; pp. 1 and 5</div>
+        <div class="src-note">An announcement, printed before the event, of "hot" against "cool" jazz in the Student Center. The Dixie Stompers were to meet "a new progressive outfit being organized around Bobby Graf and Ed Levinsky," with Kenny Schnitzmeyer and Harry "Frost" Morrison, names as printed. It calls Graf the star of the quintet, says he had played with Count Basie and describes him as Woody Herman's choice to replace Stan Getz. It does not show that the concert took place as planned.</div>
+        <div class="clip-pair"><figure class="clip"><a href="clipping-westminster-1955-part-1.jpg" class="zoom" data-cap="Westminster College student publication, Fulton, Missouri, March 1955, p. 1"><img src="clipping-westminster-1955-part-1.jpg" width="1300" height="1733" alt="First part of the Battle of Jazz article" loading="lazy"><span class="src-link">View Part 1 &rarr;</span></a></figure><figure class="clip"><a href="clipping-westminster-1955-part-2.jpg" class="zoom" data-cap="Westminster College student publication, Fulton, Missouri, March 1955, p. 5 (continuation)"><img src="clipping-westminster-1955-part-2.jpg" width="586" height="1587" alt="Continuation of the Battle of Jazz article, describing Bobby Graf" loading="lazy"><span class="src-link">View Part 2 &rarr;</span></a></figure></div>
+        
+      </div>
+    </li>
+
+    <li class="src-item">
+      <div class="src-num">04</div>
       <div class="src-body">
         <div class="src-title">Chords and Discords: What Four?</div>
         <div class="src-pub">Down Beat &nbsp;·&nbsp; July 11, 1956 &nbsp;·&nbsp; p. 4</div>
@@ -248,8 +308,8 @@
       </div>
     </li>
 
-    <li class="src-item">
-      <div class="src-num">04</div>
+    <li class="src-item" id="press-graf-spree">
+      <div class="src-num">05</div>
       <div class="src-body">
         <div class="src-title">Chords and Discords: Graf Spree</div>
         <div class="src-pub">Down Beat &nbsp;·&nbsp; August 8, 1956 &nbsp;·&nbsp; p. 4</div>
@@ -258,8 +318,8 @@
       </div>
     </li>
 
-    <li class="src-item">
-      <div class="src-num">05</div>
+    <li class="src-item" id="press-st-louis-1957">
+      <div class="src-num">06</div>
       <div class="src-body">
         <div class="src-title">Strictly Ad Lib: St. Louis</div>
         <div class="src-pub">Down Beat &nbsp;·&nbsp; April 18, 1957 &nbsp;·&nbsp; p. 65</div>
@@ -269,7 +329,7 @@
     </li>
 
     <li class="src-item">
-      <div class="src-num">06</div>
+      <div class="src-num">07</div>
       <div class="src-body">
         <div class="src-title">Chet Baker Big Band: album coverage</div>
         <div class="src-pub">Oakland Tribune &nbsp;·&nbsp; July 21, 1957 &nbsp;·&nbsp; Metronome &nbsp;·&nbsp; October 1957</div>
@@ -278,7 +338,7 @@
     </li>
 
     <li class="src-item">
-      <div class="src-num">07</div>
+      <div class="src-num">08</div>
       <div class="src-body">
         <div class="src-title">Heard in Person: Jazz at Westminster College</div>
         <div class="src-pub">Down Beat &nbsp;·&nbsp; February 20, 1958 &nbsp;·&nbsp; pp. 31-32</div>
@@ -287,8 +347,8 @@
       </div>
     </li>
 
-    <li class="src-item">
-      <div class="src-num">08</div>
+    <li class="src-item" id="press-billboard-1959">
+      <div class="src-num">09</div>
       <div class="src-body">
         <div class="src-title">Reviews and Ratings of New Jazz Albums: The Bob Graf Sessions</div>
         <div class="src-pub">The Billboard &nbsp;·&nbsp; January 12, 1959 &nbsp;·&nbsp; p. 55</div>
@@ -298,7 +358,7 @@
     </li>
 
     <li class="src-item">
-      <div class="src-num">09</div>
+      <div class="src-num">10</div>
       <div class="src-body">
         <div class="src-title">Record Reviews: The Bob Graf Sessions</div>
         <div class="src-pub">Down Beat &nbsp;·&nbsp; April 2, 1959 &nbsp;·&nbsp; p. 26</div>
@@ -308,7 +368,7 @@
     </li>
 
     <li class="src-item">
-      <div class="src-num">10</div>
+      <div class="src-num">11</div>
       <div class="src-body">
         <div class="src-title">Photograph caption: Graf, Green, Lazar and Williams</div>
         <div class="src-pub">St. Louis Argus &nbsp;·&nbsp; March 11, 1960</div>
@@ -317,7 +377,7 @@
     </li>
 
     <li class="src-item">
-      <div class="src-num">11</div>
+      <div class="src-num">12</div>
       <div class="src-body">
         <div class="src-title">Ad Lib and Where &amp; When: St. Louis</div>
         <div class="src-pub">Down Beat &nbsp;·&nbsp; May 9, 1963 &nbsp;·&nbsp; pp. 44 and 46</div>
@@ -333,7 +393,7 @@
   <div class="sec-label">In Their Own Words</div>
   <h2 class="sec-title">Oral Histories &amp; <em>Firsthand Accounts</em></h2>
   <ul class="src-list">
-    <li class="src-item">
+    <li class="src-item" id="oral-clark-terry">
       <div class="src-num">01</div>
       <div class="src-body">
         <div class="src-title">Clark Terry - Smithsonian Jazz Oral History</div>
@@ -368,7 +428,7 @@
         <div class="src-title">Bob Koester - NAMM Oral History</div>
         <div class="src-pub">National Association of Music Merchants &nbsp;·&nbsp; April 10, 2017</div>
         <div class="src-note">A video interview with the founder of Delmark Records, who recorded Graf's 1958 sessions for his Delmar label in St. Louis.</div>
-        <a href="https://www.namm.org/library/oral-history/bob-koester" target="_blank" rel="noopener" class="src-link">Explore the original interview &rarr;</a>
+        <a href="https://www.namm.org/library/oral-history/bob-koester" target="_blank" rel="noopener" class="src-link">Watch the NAMM Oral History Interview &rarr;</a>
       </div>
     </li>
 
@@ -399,19 +459,19 @@
   <h2 class="sec-title">Concerts, Venues &amp; <em>Ephemera</em></h2>
   <p class="arch-lead">An advertisement shows that an appearance was announced. It does not prove that the performance took place, so these entries keep that distinction.</p>
   <ul class="vr-person-list">
-    <li><span class="vr-person-name">Glass Bar</span><span class="arch-when">1948</span><span class="vr-person-role">Advertised with Ben Thigpen's Interracial All Star Combo, his name printed as "Bob Graft." St. Louis Argus, November 26, 1948.</span></li>
+    <li class="has-clip" id="venue-glass-bar"><span class="vr-person-name">Glass Bar</span><span class="arch-when">1948</span><span class="vr-person-role">Advertised with Ben Thigpen's Interracial All Star Combo, his name printed as "Bob Graft." St. Louis Argus, November 26, 1948.</span><figure class="clip"><a href="clipping-glass-bar-1948.jpg" class="zoom" data-cap="Advertisement, St. Louis Argus, November 26, 1948"><img src="clipping-glass-bar-1948.jpg" width="460" height="712" alt="Newspaper advertisement for Ben Thigpen's combo at the Glass Bar, listing Bob Graft on tenor" loading="lazy"><span class="src-link">View Original Clipping &rarr;</span></a></figure></li>
     <li><span class="vr-person-name">The Playgirl</span><span class="arch-when">1950s</span><span class="vr-person-role">Twin tenors with Red Anderson, and Bob Ost on piano, on South Grand. Dennis Owsley, City of Gabriels, p. 129.</span></li>
-    <li><span class="vr-person-name">Club Imperial</span><span class="arch-when">1953</span><span class="vr-person-role">Advertised as "Bob Graf and his All Star Combo," Tuesday nights. St. Louis Globe-Democrat, April 14, 1953.</span></li>
-    <li><span class="vr-person-name">Collinsville Park Ballroom</span><span class="arch-when">1953</span><span class="vr-person-role">Advertised with the Johnny Karoly All-Stars as an "ex-Woody Herman Star" for a May 1 dance. St. Louis Globe-Democrat, April 26, April 30 and May 1, 1953.</span></li>
+    <li class="has-clip" id="venue-club-imperial"><span class="vr-person-name">Club Imperial</span><span class="arch-when">1953</span><span class="vr-person-role">Advertised as "Bob Graf and his All Star Combo," Tuesday nights. St. Louis Globe-Democrat, April 14, 1953.</span><figure class="clip"><a href="clipping-club-imperial-1953.jpg" class="zoom" data-cap="Advertisement, St. Louis Globe-Democrat, April 14, 1953. Yellow highlighting was added by the newspaper database."><img src="clipping-club-imperial-1953.jpg" width="1215" height="335" alt="Newspaper advertisement for Club Imperial naming Bob Graf and his All Star Combo" loading="lazy"><span class="src-link">View Original Clipping &rarr;</span></a></figure></li>
+    <li class="has-clip" id="venue-collinsville"><span class="vr-person-name">Collinsville Park Ballroom</span><span class="arch-when">1953</span><span class="vr-person-role">Advertised with the Johnny Karoly All-Stars as an "ex-Woody Herman Star" for a May 1 dance. St. Louis Globe-Democrat, April 26, April 30 (p. 15) and May 1, 1953.</span><figure class="clip"><a href="clipping-collinsville-1953.jpg" class="zoom" data-cap="Advertisement, St. Louis Globe-Democrat, April 30, 1953, p. 15. Yellow highlighting was added by the newspaper database."><img src="clipping-collinsville-1953.jpg" width="641" height="671" alt="Newspaper advertisement for a May 1 dance at Collinsville Park Ballroom featuring Bob Graf" loading="lazy"><span class="src-link">View Original Clipping &rarr;</span></a></figure></li>
     <li><span class="vr-person-name">Turf Lounge</span><span class="arch-when">1956-1957</span><span class="vr-person-role">Reported in Down Beat, August 8, 1956 and April 18, 1957.</span></li>
     <li><span class="vr-person-name">Washington University Jazz Club</span><span class="arch-when">By 1956</span><span class="vr-person-role">Featured in concerts sponsored by the club, according to Bob Koester. Down Beat, August 8, 1956.</span></li>
-    <li><span class="vr-person-name">Westminster College</span><span class="arch-when">By 1956; 1958</span><span class="vr-person-role">Featured in "A Study in Jazz" in Fulton, Missouri, by August 1956. This is separate from the concert recorded there on January 11, 1958.</span></li>
+    <li id="venue-westminster"><span class="vr-person-name">Westminster College</span><span class="arch-when">1955; 1956; 1958</span><span class="vr-person-role">Announced for a "Battle of Jazz" on March 30, 1955. <a href="#press-battle-of-jazz" class="arch-in">See the announcement</a>. Later featured in "A Study in Jazz" in Fulton, Missouri, by August 1956. This is separate from the concert recorded there on January 11, 1958.</span></li>
     <li><span class="vr-person-name">Peacock Alley</span><span class="arch-when">1958</span><span class="vr-person-role">Named with Westminster College on the jacket of The Bob Graf Sessions as a recording location. Down Beat gives the date as February 3, 1958.</span></li>
-    <li><span class="vr-person-name">Cartwheel Cocktail Lounge</span><span class="arch-when">1958</span><span class="vr-person-role">Advertised leading a group with Bill Schulte on drums. St. Louis Post-Dispatch, April 18, 1958.</span></li>
-    <li><span class="vr-person-name">St. Joseph's Gardens</span><span class="arch-when">1959</span><span class="vr-person-role">Also billed at the Open Air Bop Hop, 12th and Russell, headlined by Chuck Tillman. St. Louis Post-Dispatch, June 5, 1959, p. 25.</span></li>
+    <li class="has-clip" id="venue-cartwheel"><span class="vr-person-name">Cartwheel Cocktail Lounge</span><span class="arch-when">1958</span><span class="vr-person-role">Advertised leading a group with Bill Schulte on drums. St. Louis Post-Dispatch, April 18, 1958.</span><figure class="clip"><a href="clipping-cartwheel-1958.jpg" class="zoom" data-cap="Advertisement, St. Louis Post-Dispatch, April 18, 1958"><img src="clipping-cartwheel-1958.jpg" width="486" height="295" alt="Newspaper advertisement for Bob Graf and his quartet at the Cartwheel Cocktail Lounge" loading="lazy"><span class="src-link">View Original Clipping &rarr;</span></a></figure></li>
+    <li class="has-clip" id="venue-bop-hop"><span class="vr-person-name">St. Joseph's Gardens</span><span class="arch-when">1959</span><span class="vr-person-role">Also billed at the Open Air Bop Hop, 12th and Russell, headlined by Chuck Tillman. St. Louis Post-Dispatch, June 5, 1959, p. 25.</span><figure class="clip"><a href="clipping-bop-hop-1959.jpg" class="zoom" data-cap="Advertisement, St. Louis Post-Dispatch, June 5, 1959, p. 25"><img src="clipping-bop-hop-1959.jpg" width="900" height="1200" alt="Newspaper advertisement for the Open Air Bop Hop at St. Joseph's Gardens, featuring Chuck Tillman and Bob Graf" loading="lazy"><span class="src-link">View Original Clipping &rarr;</span></a></figure></li>
     <li><span class="vr-person-name">Holy Barbarian</span><span class="arch-when">1959-1960</span><span class="vr-person-role">Played with Sam Lazar, Grant Green and Chauncey Williams. <a href="stories.html" class="arch-in">Read the story</a></span></li>
-    <li><span class="vr-person-name">Little Nero</span><span class="arch-when">1961</span><span class="vr-person-role">The new Bob Graf Jazz Quartet announced nightly at 329 DeBaliviere, with owner Bill Schulte on drums. St. Louis Globe-Democrat, March 16, 1961, with later advertisements on May 5 and June 2.</span></li>
-    <li><span class="vr-person-name">Fallen Angel</span><span class="arch-when">1963-1964</span><span class="vr-person-role">Bossa nova-oriented quartet reported in Down Beat, May 9, 1963. The Bob Graf Jazz Quartet advertised every Friday and Saturday at 2841 Gravois. St. Louis Post-Dispatch, March 20, 1964.</span></li>
+    <li class="has-clip" id="venue-little-nero"><span class="vr-person-name">Little Nero</span><span class="arch-when">1961</span><span class="vr-person-role">The new Bob Graf Jazz Quartet announced nightly at 329 DeBaliviere, with owner Bill Schulte on drums. St. Louis Globe-Democrat, March 16, 1961, with later advertisements on May 5 and June 2.</span><figure class="clip"><a href="clipping-little-nero-1961.jpg" class="zoom" data-cap="News column, St. Louis Globe-Democrat, March 16, 1961. Yellow highlighting was added by the newspaper database."><img src="clipping-little-nero-1961.jpg" width="627" height="393" alt="Newspaper column announcing the new Bob Graf Jazz Quartet at Little Nero" loading="lazy"><span class="src-link">View Original Clipping &rarr;</span></a></figure></li>
+    <li class="has-clip" id="venue-fallen-angel"><span class="vr-person-name">Fallen Angel</span><span class="arch-when">1963-1964</span><span class="vr-person-role">Bossa nova-oriented quartet reported in Down Beat, May 9, 1963. The Bob Graf Jazz Quartet advertised every Friday and Saturday at 2841 Gravois. St. Louis Post-Dispatch, March 20, 1964.</span><figure class="clip"><a href="clipping-fallen-angel-1964.jpg" class="zoom" data-cap="Advertisement, St. Louis Post-Dispatch, March 20, 1964"><img src="clipping-fallen-angel-1964.jpg" width="358" height="240" alt="Newspaper advertisement for the Bob Graf Jazz Quartet at the Fallen Angel, 2841 Gravois" loading="lazy"><span class="src-link">View Original Clipping &rarr;</span></a></figure></li>
     <li><span class="vr-person-name">Graham Chapel</span><span class="arch-when">1963</span><span class="vr-person-role">Advertised with Zoot Sims. <a href="#graham-chapel" class="arch-in">See Recovered History</a></span></li>
   </ul>
 </div></section>
@@ -421,45 +481,63 @@
   <h2 class="sec-title">Recordings &amp; <em>Documentation</em></h2>
   <p class="arch-lead">Session details and catalog numbers. Personnel and album notes are in the <a href="index.html#verified-recordings" class="arch-in">Discography</a>.</p>
 
-  <div class="vr-album">
+  <div class="vr-album" id="rec-woody-herman">
     <div class="vr-album-header">
       <div class="vr-album-title">Woody Herman's Third Herd</div>
       <div class="vr-album-meta">Capitol, 1950 &nbsp;·&nbsp; MGM 10909 and 10929, January 9, 1951</div>
       <div class="vr-album-desc">Capitol titles from Nashville on June 25, 1950 include Music to Dance To, The Nearness of You and Sonny Speaks. Starlight Souvenirs was recorded in Chicago on August 9. The MGM titles, made in New York, are Lonesome Gal, Jet, Searchin' and Ninety-Nine Guys. Steve Voce names Graf as a soloist on Sonny Speaks. On other titles a session listing places him in the saxophone section and does not by itself identify him as the soloist. Discographies also connect him with a May 1950 Capitol session, whose date and personnel are still being researched.</div>
     </div>
+    <div class="vr-covers">
+      <figure><a href="woody-herman.jpg" class="zoom" data-cap="Woody Herman, Early Autumn, front cover. Capitol Records, Capitol Jazz Classics Vol. 9, a later collection."><img src="woody-herman.jpg" width="680" height="627" alt="Woody Herman, Early Autumn, front cover" loading="lazy"></a><figcaption>Woody Herman, Early Autumn, front cover<br>Capitol Records, Capitol Jazz Classics Vol. 9, a later collection</figcaption></figure>
+    </div>
   </div>
 
-  <div class="vr-album">
+  <div class="vr-album" id="rec-chet-baker">
     <div class="vr-album-header">
       <div class="vr-album-title">Chet Baker Big Band</div>
       <div class="vr-album-meta">Pacific Jazz PJ-1229 &nbsp;·&nbsp; Los Angeles, October 18-19, 1956</div>
       <div class="vr-album-desc">Graf appears on seven tracks of the album, in a saxophone section that also included Phil Urso.</div>
     </div>
+    <div class="vr-covers">
+      <figure><a href="chet-baker.jpg" class="zoom" data-cap="Chet Baker Big Band, front cover. Pacific Jazz Records, a later issue, no. 79975."><img src="chet-baker.jpg" width="671" height="626" alt="Chet Baker Big Band, front cover" loading="lazy"></a><figcaption>Chet Baker Big Band, front cover<br>Pacific Jazz Records, a later issue, no. 79975</figcaption></figure>
+    </div>
   </div>
 
-  <div class="vr-album">
+  <div class="vr-album" id="rec-bob-graf-sessions">
     <div class="vr-album-header">
       <div class="vr-album-title">The Bob Graf Sessions / At Westminster</div>
       <div class="vr-album-meta">Delmar DL-401 &nbsp;·&nbsp; Delmark CD reissue DD-401, 1992</div>
       <div class="vr-album-desc">Recorded at Westminster College on January 11, 1958 and at Peacock Alley on February 3, 1958. The LP holds Street of Dreams, Dear Old Stockholm, Stella by Starlight and Alley Blues. The 1992 CD, At Westminster, has a different track list.</div>
     </div>
+    <div class="vr-covers">
+      <figure><a href="bob-graf-sessions.jpg" class="zoom" data-cap="The Bob Graf Sessions, front cover. Delmar Records, DL-401."><img src="bob-graf-sessions.jpg" width="490" height="492" alt="The Bob Graf Sessions, front cover" loading="lazy"></a><figcaption>The Bob Graf Sessions, front cover<br>Delmar Records, DL-401</figcaption></figure>
+      <figure><a href="album-bob-graf-sessions-back.jpg" class="zoom" data-cap="The Bob Graf Sessions, back cover. Delmar Records, DL-401."><img src="album-bob-graf-sessions-back.jpg" width="487" height="488" alt="The Bob Graf Sessions, back cover" loading="lazy"></a><figcaption>The Bob Graf Sessions, back cover<br>Delmar Records, DL-401</figcaption></figure>
+      <figure><a href="bob-graf-westminster.jpg" class="zoom" data-cap="At Westminster, CD cover. Delmark Records, DD-401, 1992."><img src="bob-graf-westminster.jpg" width="732" height="540" alt="At Westminster, CD cover" loading="lazy"></a><figcaption>At Westminster, CD cover<br>Delmark Records, DD-401, 1992</figcaption></figure>
+    </div>
+    <div class="vr-note vr-official"><a href="https://delmark.com/product/401/" target="_blank" rel="noopener" class="src-link">View the album at Delmark Records &rarr;</a></div>
     <div class="vr-note"><a href="https://www.friktech.com/labels/EarlyDelmarkPressings.pdf#page=8" target="_blank" rel="noopener" class="src-link">View recording documentation &rarr;</a></div>
   </div>
 
-  <div class="vr-album">
+  <div class="vr-album" id="rec-bev-kelly">
     <div class="vr-album-header">
       <div class="vr-album-title">Bev Kelly with the Bob Graf Quartet</div>
       <div class="vr-album-meta">VGM 0007 &nbsp;·&nbsp; St. Stephens House, St. Louis, November 21, 1959 &nbsp;·&nbsp; Released 1981</div>
       <div class="vr-album-desc">With James Williams, piano; Lyle Moore, bass; and Henry Ettman, drums.</div>
     </div>
+    <div class="vr-covers">
+      <figure><a href="album-bev-kelly-front.jpg" class="zoom" data-cap="You Go to My Head, front cover. VGM Records, VGM 0007, 1981."><img src="album-bev-kelly-front.jpg" width="500" height="501" alt="You Go to My Head, front cover" loading="lazy"></a><figcaption>You Go to My Head, front cover<br>VGM Records, VGM 0007, 1981</figcaption></figure>
+    </div>
     <div class="vr-note"><a href="https://www.jazzdisco.org/bev-kelly/discography/" target="_blank" rel="noopener" class="src-link">View recording documentation &rarr;</a></div>
   </div>
 
-  <div class="vr-album">
+  <div class="vr-album" id="rec-holy-barbarian">
     <div class="vr-album-header">
       <div class="vr-album-title">The Holy Barbarian, St. Louis, 1959</div>
       <div class="vr-album-meta">Uptown Records, 2012 &nbsp;·&nbsp; Recorded December 25, 1959 and February 20, 1960</div>
       <div class="vr-album-desc">Sam Lazar, organ; Grant Green, guitar; Bob Graf, tenor saxophone; Chauncey Williams, drums. Bob Blumenthal's liner notes explain that club owner Ollie Matheus added Graf to the group.</div>
+    </div>
+    <div class="vr-covers">
+      <figure><a href="album-holy-barbarian.jpg" class="zoom" data-cap="Grant Green, The Holy Barbarian, St. Louis, 1959, front cover. Uptown Records, 2012."><img src="album-holy-barbarian.jpg" width="316" height="316" alt="Grant Green, The Holy Barbarian, St. Louis, 1959, front cover" loading="lazy"></a><figcaption>Grant Green, The Holy Barbarian, St. Louis, 1959, front cover<br>Uptown Records, 2012</figcaption></figure>
     </div>
   </div>
 </div></section>
@@ -467,6 +545,7 @@
 <section id="graham-chapel"><div class="arch-inner">
   <div class="sec-label">Recovered History</div>
   <h2 class="sec-title">Graham Chapel, <em>September 29, 1963</em></h2>
+  <figure class="clip gc-clip"><a href="clipping-graham-chapel-1963.jpg" class="zoom" data-cap="Advertisement for the September 29, 1963 concert, St. Louis Post-Dispatch, September 1963"><img src="clipping-graham-chapel-1963.jpg" width="473" height="503" alt="Newspaper advertisement for Jazz at Graham Chapel with Zoot Sims, the Herb Drury Trio, Bob Graf and Gene Gammage" loading="lazy"><span class="src-link">View Original Clipping &rarr;</span></a></figure>
   <p class="arch-lead">In September 1963, an advertisement in the St. Louis Post-Dispatch announced "A Modern Jazz Concert and Recording Session" at Graham Chapel, Washington University, on Sunday evening, September 29. It featured Zoot Sims on tenor saxophone with the Herb Drury Trio, Bob Graf, Gene Gammage and others.</p>
   <p class="arch-lead">The advertisement made an unusual promise: a free 12-inch LP of the performance would be mailed to each ticket holder.</p>
   <p class="arch-lead">A Post-Dispatch article published the day of the concert adds an important detail. It names <strong style="color:var(--white);">Technisonic Studios of St. Louis</strong> as the company recording the performance. It lists Sims as guest artist with a local rhythm section of Gene Gammage, drums; Dave Venn, piano; and John Mixon, bass, and says the Herb Drury Trio will also play. Graf is named in the advertisement, but not in the article.</p>
@@ -485,6 +564,14 @@
   <h2 class="sec-title">Selected <em>Artifacts</em></h2>
   <div class="art-grid">
     <figure>
+      <a href="bob-graf-child-saxophone-web.jpg" class="zoom" data-cap="Bob Graf as a child with his saxophone. Graf Family Collection."><img src="bob-graf-child-saxophone-web.jpg" alt="Bob Graf as a child, seated in a garden with a saxophone" loading="lazy"></a>
+      <figcaption>Bob Graf as a child with his saxophone. Graf Family Collection.</figcaption>
+    </figure>
+    <figure>
+      <a href="bob-graf-basie-defranco-web.jpg" class="zoom" data-cap="Buddy DeFranco, Count Basie and Bob Graf, from left. The mount is inscribed by Basie and DeFranco. Graf Family Collection."><img src="bob-graf-basie-defranco-web.jpg" alt="Signed photograph of Buddy DeFranco, Count Basie and Bob Graf seated together" loading="lazy"></a>
+      <figcaption>Buddy DeFranco, Count Basie and Bob Graf, from left. The mount is inscribed by Basie and DeFranco. Graf Family Collection.</figcaption>
+    </figure>
+    <figure>
       <img src="young-bob.JPG" alt="Bob Graf as a young man playing tenor saxophone" loading="lazy">
       <figcaption>Bob Graf as a young man, with tenor saxophone. Family collection.</figcaption>
     </figure>
@@ -492,6 +579,11 @@
       <img src="bob-graf-sessions.jpg" alt="Front cover of The Bob Graf Sessions, Delmar DL-401" loading="lazy">
       <figcaption>The Bob Graf Sessions, Delmar DL-401. The jacket names both recording locations: Westminster College and Peacock Alley.</figcaption>
     </figure>
+  </div>
+  <p class="rights-notice"><strong>Graf Family Collection photographs:</strong> From the private Graf Family Collection. All applicable rights reserved. No unauthorized reproduction, redistribution or commercial use.</p>
+  <div class="callout" id="image-rights">
+    <div class="callout-label">Image Rights</div>
+    <p>Images and documents on this page are presented to preserve and explain Bob Graf's musical history. Rights in newspaper material, album artwork and photographs may belong to their publishers, record companies, photographers or other owners, and their appearance here does not grant permission to reuse them. Album covers are credited to their record labels and shown for historical documentation. For questions about an image, please <a href="index.html#contact" class="arch-in">contact the archive</a>.</p>
   </div>
 </div></section>
 
@@ -520,5 +612,62 @@
   });
 </script>
 
+<!-- ENLARGE -->
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Enlarged image">
+  <div class="vw-bar"><button type="button" id="vw-size">Zoom In</button><button type="button" id="vw-close">Close</button></div>
+  <div class="vw-stage"><img id="vw-img" alt=""></div>
+  <div id="vw-cap"></div>
+</div>
+<script>
+  (function() {
+    var v = document.getElementById('viewer'), stage = v.querySelector('.vw-stage'), img = document.getElementById('vw-img');
+    var size = document.getElementById('vw-size'), shut = document.getElementById('vw-close'), from = null, big = false;
+    function fit() {
+      if (!img.naturalWidth) return;
+      var w = stage.clientWidth - 32, h = stage.clientHeight, s = Math.min(w / img.naturalWidth, h / img.naturalHeight, 2);
+      var fitted = img.naturalWidth * s;
+      img.style.width = Math.round(big ? fitted * 2.5 : fitted) + 'px';
+      stage.classList.toggle('big', big);
+      size.textContent = big ? 'Fit to Screen' : 'Zoom In';
+    }
+    function zoom(e) {
+      var tap = e && e.currentTarget === img, x = tap ? e.offsetX / img.offsetWidth : 0, y = tap ? e.offsetY / img.offsetHeight : 0;
+      big = !big; fit();
+      stage.scrollLeft = x * stage.scrollWidth - stage.clientWidth / 2; stage.scrollTop = y * stage.scrollHeight - stage.clientHeight / 2;
+    }
+    function close() {
+      v.classList.remove('open'); document.body.style.overflow = ''; img.removeAttribute('src');
+      if (from) from.focus({ preventScroll: true });
+    }
+    document.querySelectorAll('a.zoom').forEach(function(a) {
+      a.addEventListener('click', function(e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault(); from = a; big = false;
+        img.style.width = ''; img.alt = a.dataset.cap; img.src = a.getAttribute('href');
+        document.getElementById('vw-cap').textContent = a.dataset.cap;
+        v.classList.add('open'); document.body.style.overflow = 'hidden'; shut.focus(); fit();
+      });
+    });
+    img.addEventListener('load', fit); img.addEventListener('click', zoom); size.addEventListener('click', zoom); shut.addEventListener('click', close);
+    stage.addEventListener('click', function(e) { if (e.target === stage) close(); });
+    window.addEventListener('resize', function() { if (v.classList.contains('open')) fit(); });
+    document.addEventListener('keydown', function(e) {
+      if (!v.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === shut ? size : shut).focus(); }
+    });
+  })();
+</script>
+
+<!-- BACK TO TOP -->
+<a href="#top" id="to-top" aria-label="Back to top"><span aria-hidden="true">&uarr;</span>Top</a>
+<script>
+  (function() {
+    var b = document.getElementById('to-top');
+    function t() { b.classList.toggle('show', window.scrollY > 600); }
+    window.addEventListener('scroll', t, { passive: true });
+    t();
+  })();
+</script>
 </body>
 </html>

@@ -61,8 +61,6 @@
   .nav-links { display: flex; gap: 1.6rem; list-style: none; }
   .nav-links a { font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase; color: var(--white-dim); text-decoration: none; transition: color 0.25s; }
   .nav-links a:hover { color: var(--red); }
-  @media (max-width: 600px) { .nav-links { display: none; } }
-  @media (min-width: 601px) and (max-width: 1279px) { .nav-arch { display: none; } }
 
   /* HERO */
   #hero {
@@ -109,10 +107,12 @@
   .hero-descriptor { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; font-weight: 300; letter-spacing: 0.28em; text-transform: uppercase; color: var(--white-dim); margin-bottom: 0.4rem; }
   .hero-dates { font-family: 'Barlow Condensed', sans-serif; font-size: 0.65rem; font-weight: 200; letter-spacing: 0.22em; color: var(--white-faint); text-transform: uppercase; }
 
-  .scroll-cue { position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.4rem; animation: bounce 2s infinite; }
-  .scroll-cue span { font-family: 'Barlow Condensed', sans-serif; font-size: 0.5rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--white-faint); }
-  .scroll-cue::after { content: '↓'; color: var(--red); font-size: 1rem; }
-  @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+  .scroll-cue { position: absolute; top: calc(100vh - 4.5rem - 4.6rem); top: calc(100svh - 4.5rem - 4.6rem); right: -1.75rem; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.15rem; animation: bounce 2s infinite; }
+  .scroll-cue span { font-family: 'Barlow Condensed', sans-serif; font-size: 0.82rem; font-weight: 400; letter-spacing: 0.18em; text-indent: 0.18em; line-height: 1; text-transform: uppercase; color: var(--white); text-shadow: 0 1px 6px rgba(0,0,0,0.9); }
+  .scroll-cue::after { content: '↓'; color: #e8132f; font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 1.9rem; line-height: 0.9; text-shadow: 0 1px 6px rgba(0,0,0,0.9); }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+  @media (min-width: 768px) { .scroll-cue { top: calc(100vh - 6rem - 4.6rem); top: calc(100svh - 6rem - 4.6rem); right: -2.8rem; } }
+  @media (min-width: 1024px) { .scroll-cue { top: calc(100vh - 7rem - 4.6rem); top: calc(100svh - 7rem - 4.6rem); left: 0; right: 0; } }
 
   /* CENTENARY */
   #centenary { background: var(--black); text-align: center; padding: 3.2rem 2rem 3.4rem; border-top: 1px solid rgba(200,16,46,0.2); }
@@ -269,6 +269,13 @@
   #lb-cap { font-family: 'Barlow Condensed', sans-serif; font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--white-faint); padding: 0 1rem; text-align: center; }
   #lb-close { position: absolute; top: 1.5rem; right: 1.5rem; font-family: 'Barlow Condensed', sans-serif; font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--red); background: none; border: none; cursor: pointer; }
 
+  /* BACK TO TOP */
+  #to-top { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 700; min-width: 46px; min-height: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(10,10,10,0.92); border: 1px solid var(--red); color: var(--white); font-family: 'Barlow Condensed', sans-serif; font-size: 0.68rem; letter-spacing: 0.16em; text-indent: 0.16em; text-transform: uppercase; text-decoration: none; line-height: 1.15; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s, background 0.25s; }
+  #to-top span { font-size: 1rem; text-indent: 0; line-height: 1; }
+  #to-top.show { opacity: 1; visibility: visible; }
+  #to-top:hover, #to-top:focus-visible { background: var(--red); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
   /* DESKTOP */
   @media (min-width: 768px) {
     section { padding: 6rem 4rem; }
@@ -291,7 +298,7 @@
   }
 </style>
 </head>
-<body>
+<body id="top">
 
 <nav id="mainNav">
   <a href="#hero" class="nav-logo">Bob <span>Graf</span></a>
@@ -365,7 +372,7 @@
   <div class="about-grid">
     <div class="about-text">
       <p><strong>Bob Graf</strong> was a gifted, soft-toned tenor saxophonist who spent his life immersed in the jazz world of St. Louis, Missouri. Well-known throughout the city's vibrant jazz circles, he possessed a rare quality of tone that those who heard him never forgot.</p>
-      <p>Though he never fully achieved the national fame his talent deserved, Bob left an indelible mark on everyone he played with. He appeared on recordings, performed on a Hollywood film set, and embodied jazz as a living, participatory art form.</p>
+      <p>Though he never fully achieved the national fame his talent deserved, Bob left an indelible mark on everyone he played with. He appeared on recordings, performed on a Hollywood film set, and embodied jazz as a living, participatory art form. Beyond music, Bob expressed himself through painting and visual art.</p>
       <p>He died on <strong>August 27, 1981</strong>, far too young at 54. This site is an archive created by his daughter Melodi — dedicated to keeping his memory alive and finding those who remember him.</p>
      
     </div>
@@ -392,7 +399,7 @@
       <div class="tl-dot"></div>
       <div class="tl-year">1948</div>
       <div class="tl-text">Graf is advertised at the <strong>Glass Bar</strong> in St. Louis with drummer <strong>Ben Thigpen's</strong> Interracial All Star Combo. The November 26 advertisement prints his name as "Bob Graft."
-        <br><a href="archives.html#venues" class="src-link">View in the Archives &rarr;</a></div>
+        <br><a href="archives.html#venue-glass-bar" class="src-link">View in the Archives &rarr;</a></div>
     </div>
 
     <div class="tl-item">
@@ -405,59 +412,69 @@
       <div class="tl-dot"></div>
       <div class="tl-year">1950</div>
       <div class="tl-text">Trumpeter <strong>Clark Terry</strong> - a fellow St. Louisan and lifelong friend - recommends Graf to <strong>Count Basie</strong>, who hires him for his small group at Chicago's <strong>Brass Rail</strong>. Carlos Gastel hears Graf during the Chicago engagement and connects him to Woody Herman's Third Herd.
-        <br><a href="archives.html#oral-histories" class="src-link">View in the Archives &rarr;</a></div>
+        <br><a href="archives.html#oral-clark-terry" class="src-link">View in the Archives &rarr;</a></div>
     </div>
 
     <div class="tl-item">
       <div class="tl-dot"></div>
       <div class="tl-year">1950</div>
-      <div class="tl-text">After the Basie opportunity, Graf joined <strong>Woody Herman's Third Herd</strong> — one of the most forward-looking big bands of the era. He took part in the band's 1950 sessions for <strong>Capitol Records</strong>, including <em>Music to Dance To</em>, <em>Starlight Souvenirs</em> and <em>Sonny Speaks</em>, where he is identified as the featured tenor voice.</div>
+      <div class="tl-text">After the Basie opportunity, Graf joined <strong>Woody Herman's Third Herd</strong> — one of the most forward-looking big bands of the era. He took part in the band's 1950 sessions for <strong>Capitol Records</strong>, including <em>Music to Dance To</em>, <em>Starlight Souvenirs</em> and <em>Sonny Speaks</em>, where he is identified as the featured tenor voice.
+        <br><a href="archives.html#rec-woody-herman" class="src-link">View in the Archives &rarr;</a></div>
     </div>
     <div class="tl-item">
       <div class="tl-dot"></div>
       <div class="tl-year">1951</div>
       <div class="tl-text">Four sides for <strong>MGM Records</strong> follow with Herman in New York on January 9: <em>Lonesome Gal</em>, <em>Jet</em>, <em>Searchin'</em> and <em>Ninety-Nine Guys</em>.
-        <br><a href="archives.html#recordings" class="src-link">View in the Archives &rarr;</a></div>
+        <br><a href="archives.html#rec-woody-herman" class="src-link">View in the Archives &rarr;</a></div>
     </div>
 
     <div class="tl-item">
       <div class="tl-dot"></div>
       <div class="tl-year">1953</div>
       <div class="tl-text">Contemporary newspaper advertisements document Graf's prominence on the St. Louis-area jazz scene. He is billed as "Bob Graf and his All Star Combo" at <strong>Club Imperial</strong> and featured with Johnny Karoly's All-Stars at <strong>Collinsville Park Ballroom</strong>, where he is advertised as an "ex-Woody Herman Star."
-        <br><a href="archives.html#venues" class="src-link">View in the Archives &rarr;</a></div>
+        <br><a href="archives.html#venue-club-imperial" class="src-link">Club Imperial in the Archives &rarr;</a><br><a href="archives.html#venue-collinsville" class="src-link">Collinsville in the Archives &rarr;</a></div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1955</div>
+      <div class="tl-text"><strong>Westminster College</strong> in Fulton, Missouri, announces a "Battle of Jazz" for March 30. A new progressive quintet organized around Graf and trumpeter <strong>Ed Levinsky</strong> is chosen to represent "the cool side of modern music."
+        <br><a href="archives.html#press-battle-of-jazz" class="src-link">View in the Archives &rarr;</a></div>
     </div>
 
     <div class="tl-item">
       <div class="tl-dot"></div>
       <div class="tl-year">1956</div>
       <div class="tl-text">When a <em>Down Beat</em> reader asks what became of Bob Graf, St. Louis writes back. The August 8 letters place him at the <strong>Turf Lounge</strong>, in Washington University Jazz Club concerts, in "A Study in Jazz" at <strong>Westminster College</strong> in Fulton, on side trips with <strong>Ralph Marterie</strong>, and on a few jobs at <strong>Howard Rumsey's Lighthouse</strong> in California. <em>Down Beat</em> later listed the <strong>Lighthouse All-Stars</strong> among his associations.
-        <br><a href="archives.html#press" class="src-link">View in the Archives &rarr;</a></div>
+        <br><a href="archives.html#press-graf-spree" class="src-link">View in the Archives &rarr;</a></div>
     </div>
 
     <div class="tl-item">
       <div class="tl-dot"></div>
       <div class="tl-year">1956</div>
-      <div class="tl-text">Graf appears in <strong>Chet Baker's</strong> short-lived big band in October alongside <strong>Bobby Timmons</strong> and <strong>Phil Urso</strong>, recording for <strong>Pacific Jazz Records</strong>.</div>
+      <div class="tl-text">Graf appears in <strong>Chet Baker's</strong> short-lived big band in October alongside <strong>Bobby Timmons</strong> and <strong>Phil Urso</strong>, recording for <strong>Pacific Jazz Records</strong>.
+        <br><a href="archives.html#rec-chet-baker" class="src-link">View in the Archives &rarr;</a></div>
     </div>
 
     <div class="tl-item">
       <div class="tl-dot"></div>
       <div class="tl-year">1957</div>
       <div class="tl-text"><em>Down Beat</em> reports in April that Graf was home briefly and played the Turf Lounge before heading back to the West Coast, having recently made an LP with <strong>Chet Baker</strong>.
-        <br><a href="archives.html#press" class="src-link">View in the Archives &rarr;</a></div>
+        <br><a href="archives.html#press-st-louis-1957" class="src-link">View in the Archives &rarr;</a></div>
     </div>
 
     <div class="tl-item">
       <div class="tl-dot"></div>
       <div class="tl-year">Jan 11, 1958</div>
-      <div class="tl-text">Graf records <strong><em>At Westminster</em></strong> - a live concert at Westminster College in Fulton, Missouri, produced by <strong>Robert Koester</strong> for his Delmar label. It becomes the first modern jazz record Koester produces for what would become <strong>Delmark Records</strong>. Reissued on CD in 1992 as part of the Underground Heroes series.</div>
+      <div class="tl-text">Graf records <strong><em>At Westminster</em></strong> - a live concert at Westminster College in Fulton, Missouri, produced by <strong>Robert Koester</strong> for his Delmar label. It becomes the first modern jazz record Koester produces for what would become <strong>Delmark Records</strong>. Reissued on CD in 1992 as part of the Underground Heroes series.
+        <br><a href="archives.html#rec-bob-graf-sessions" class="src-link">View in the Archives &rarr;</a></div>
     </div>
 
     <div class="tl-item">
       <div class="tl-dot"></div>
       <div class="tl-year">1958</div>
       <div class="tl-text">In April, Graf is advertised leading his own group at the <strong>Cartwheel</strong> cocktail lounge in St. Louis, with <strong>Bill Schulte</strong> on drums.
-        <br><a href="archives.html#venues" class="src-link">View in the Archives &rarr;</a></div>
+        <br><a href="archives.html#venue-cartwheel" class="src-link">View in the Archives &rarr;</a></div>
     </div>
 
     <div class="tl-item">
@@ -468,35 +485,43 @@
 
     <div class="tl-item">
       <div class="tl-dot"></div>
+      <div class="tl-year">1958-1959</div>
+      <div class="tl-text">Bob meets <strong>Martha (née Hanson)</strong>. Together they would have two daughters, Vicki and Melodi.</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
       <div class="tl-year">1959</div>
       <div class="tl-text"><em>The Bob Graf Sessions</em> is reviewed nationally in <em>Billboard</em> and <em>Down Beat</em>. On June 5 Graf is also billed at the Open Air <strong>Bop Hop</strong>, headlined by Chuck Tillman, at St. Joseph's Gardens in St. Louis.
-        <br><a href="archives.html#press" class="src-link">View in the Archives &rarr;</a></div>
+        <br><a href="archives.html#press-billboard-1959" class="src-link">Album reviews in the Archives &rarr;</a><br><a href="archives.html#venue-bop-hop" class="src-link">Bop Hop in the Archives &rarr;</a></div>
     </div>
 
     <div class="tl-item">
       <div class="tl-dot"></div>
       <div class="tl-year">Nov 21, 1959</div>
-      <div class="tl-text">Graf records <strong><em>You Go to My Head</em></strong> live at St. Stephens House in St. Louis with vocalist <strong>Bev Kelly</strong> and the Bob Graf Quartet. The session sits unreleased for over two decades before appearing on <strong>VGM Records</strong> in 1981.</div>
+      <div class="tl-text">Graf records <strong><em>You Go to My Head</em></strong> live at St. Stephens House in St. Louis with vocalist <strong>Bev Kelly</strong> and the Bob Graf Quartet. The session sits unreleased for over two decades before appearing on <strong>VGM Records</strong> in 1981.
+        <br><a href="archives.html#rec-bev-kelly" class="src-link">View in the Archives &rarr;</a></div>
     </div>
 
     <div class="tl-item">
       <div class="tl-dot"></div>
       <div class="tl-year">Dec 1959</div>
-     <div class="tl-text">Graf joins organist <strong>Sam Lazar</strong>, guitarist <strong>Grant Green</strong> and drummer <strong>Chauncey Williams</strong> at the <strong>Holy Barbarian</strong> - a beatnik coffee house at 572 De Baliviere in St. Louis. The group was recorded there on December 25, 1959 and February 20, 1960. Green was in his formative years before his landmark Blue Note recordings. <a href="https://www.npr.org/2013/01/11/169130324/grant-green-the-holy-barbarian-of-st-louis-jazz" target="_blank" style="color:var(--red);text-decoration:none;border-bottom:1px solid var(--red-dim);">NPR reviewed the recordings in 2013.</a></div>
+     <div class="tl-text">Graf joins organist <strong>Sam Lazar</strong>, guitarist <strong>Grant Green</strong> and drummer <strong>Chauncey Williams</strong> at the <strong>Holy Barbarian</strong> - a beatnik coffee house at 572 De Baliviere in St. Louis. The group was recorded there on December 25, 1959 and February 20, 1960. Green was in his formative years before his landmark Blue Note recordings. <a href="https://www.npr.org/2013/01/11/169130324/grant-green-the-holy-barbarian-of-st-louis-jazz" target="_blank" style="color:var(--red);text-decoration:none;border-bottom:1px solid var(--red-dim);">NPR reviewed the recordings in 2013.</a>
+        <br><a href="archives.html#rec-holy-barbarian" class="src-link">View in the Archives &rarr;</a></div>
       </div>
       
     <div class="tl-item">
       <div class="tl-dot"></div>
       <div class="tl-year">1961</div>
       <div class="tl-text">The new <strong>Bob Graf Jazz Quartet</strong> is announced nightly at <strong>Little Nero</strong>, 329 DeBaliviere, with owner Bill Schulte on drums.
-        <br><a href="archives.html#venues" class="src-link">View in the Archives &rarr;</a></div>
+        <br><a href="archives.html#venue-little-nero" class="src-link">View in the Archives &rarr;</a></div>
     </div>
 
     <div class="tl-item">
       <div class="tl-dot"></div>
       <div class="tl-year">1963-1964</div>
       <div class="tl-text"><em>Down Beat</em> reports in May 1963 that Graf is heading a bossa nova-oriented quartet at the <strong>Fallen Angel</strong>. By March 1964 the club at 2841 Gravois is advertising the Bob Graf Jazz Quartet every Friday and Saturday.
-        <br><a href="archives.html#venues" class="src-link">View in the Archives &rarr;</a></div>
+        <br><a href="archives.html#venue-fallen-angel" class="src-link">View in the Archives &rarr;</a></div>
     </div>
 
     <div class="tl-item">
@@ -510,12 +535,6 @@
       <div class="tl-dot"></div>
       <div class="tl-year">1960s</div>
       <div class="tl-text">Graf remains active in the St. Louis jazz scene. Later biographies also place him in <strong>Gerry Mulligan</strong>'s big band; research continues. He also worked in a music store through the 1960s and 1970s - repairing instruments and giving impromptu lessons - while never stopping playing.</div>
-    </div>
-
-    <div class="tl-item">
-      <div class="tl-dot"></div>
-      <div class="tl-year">Later Years</div>
-      <div class="tl-text">Bob finds love again with <strong>Martha (née Hanson)</strong>. Together they have two daughters, Vicki and Melodi. Beyond music, Bob expressed himself through painting and visual art.</div>
     </div>
 
     <div class="tl-item">
@@ -564,7 +583,7 @@
   <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;font-weight:400;letter-spacing:0.4em;text-transform:uppercase;color:rgba(245,240,232,0.75);margin-bottom:1.8rem;">In the Press</div>
   <div style="display:flex;flex-direction:column;gap:1.5rem;align-items:center;max-width:860px;margin:0 auto;">
     <div style="background:rgba(0,0,0,0.18);padding:1.8rem 2rem;width:100%;max-width:600px;">
-      <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.52rem;font-weight:400;letter-spacing:0.32em;text-transform:uppercase;color:rgba(245,240,232,0.6);margin-bottom:0.6rem;">All About Jazz &nbsp;·&nbsp; April 2026</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.52rem;font-weight:400;letter-spacing:0.32em;text-transform:uppercase;color:rgba(245,240,232,0.6);margin-bottom:0.6rem;">All About Jazz</div>
       <div style="font-family:'Playfair Display',serif;font-size:clamp(1rem,3vw,1.5rem);font-weight:700;color:var(--white);margin-bottom:1.2rem;line-height:1.25;">Bob Graf: A St. Louis Tenor Voice<br><em>the World Almost Missed</em></div>
       <a href="https://www.allaboutjazz.com/bob-graf-a-st-louis-tenor-voice-the-world-almost-missed" target="_blank" style="display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:0.62rem;font-weight:500;letter-spacing:0.25em;text-transform:uppercase;color:var(--red);background:var(--white);padding:0.7rem 1.8rem;text-decoration:none;">Read on All About Jazz →</a>
     </div>
@@ -974,7 +993,7 @@
       </div>
       <div>
         <p style="font-size:1.05rem;font-weight:400;line-height:1.85;color:var(--white-dim);margin-bottom:1.2rem;">Melodi Graf McCraine is the daughter of Bob Graf and creator of this archive. She is dedicated to preserving his musical legacy and sharing the story of an overlooked American jazz artist.</p>
-        <p style="font-size:1.05rem;font-weight:400;line-height:1.85;color:var(--white-dim);margin-bottom:1.2rem;">Her feature article <em style="color:var(--white);">"Bob Graf: A St. Louis Tenor Voice the World Almost Missed"</em> was published in <strong style="color:var(--white);">All About Jazz</strong> in April 2026. A full biography is forthcoming.</p>
+        <p style="font-size:1.05rem;font-weight:400;line-height:1.85;color:var(--white-dim);margin-bottom:1.2rem;">Her feature article <em style="color:var(--white);">"Bob Graf: A St. Louis Tenor Voice the World Almost Missed"</em> was published in <strong style="color:var(--white);">All About Jazz</strong>. A full biography is forthcoming.</p>
         <div style="display:flex;flex-wrap:wrap;gap:0.8rem;margin-top:1.5rem;justify-content:center;">
           <a href="https://www.allaboutjazz.com/bob-graf-a-st-louis-tenor-voice-the-world-almost-missed" target="_blank" class="btn-red">Read the Article</a>
           <a href="https://mail.google.com/mail/?view=cm&to=BobGrafMusic@gmail.com" target="_blank" class="btn-ghost">Get in Touch</a>
@@ -1039,7 +1058,7 @@
     padding: 0.4rem 0.8rem;
     line-height: 1;
   }
-  @media (max-width: 600px) {
+  @media (max-width: 1279px) {
     #hamburger { display: block; }
     .nav-links {
       display: none !important;
@@ -1051,6 +1070,8 @@
       background: rgba(10,10,10,0.99);
       border-top: 1px solid rgba(200,16,46,0.3);
       padding: 0.5rem 0 1rem;
+      max-height: calc(100vh - 4.6rem);
+      overflow-y: auto;
       z-index: 799;
     }
     .nav-links.nav-open {
@@ -1066,6 +1087,16 @@
     }
   }
 </style>
+<!-- BACK TO TOP -->
+<a href="#top" id="to-top" aria-label="Back to top"><span aria-hidden="true">&uarr;</span>Top</a>
+<script>
+  (function() {
+    var b = document.getElementById('to-top');
+    function t() { b.classList.toggle('show', window.scrollY > 600); }
+    window.addEventListener('scroll', t, { passive: true });
+    t();
+  })();
+</script>
 <script>
   document.querySelectorAll('.nav-links a').forEach(function(link) {
     link.addEventListener('click', function() {
