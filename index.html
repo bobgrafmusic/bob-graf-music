@@ -21,6 +21,7 @@
 <meta property="og:url" content="https://bobgrafmusic.com">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://bobgrafmusic.com/bob-clear.JPG">
+<link rel="canonical" href="https://bobgrafmusic.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Barlow+Condensed:wght@200;300;400;500&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
@@ -61,6 +62,7 @@
   .nav-links a { font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase; color: var(--white-dim); text-decoration: none; transition: color 0.25s; }
   .nav-links a:hover { color: var(--red); }
   @media (max-width: 600px) { .nav-links { display: none; } }
+  @media (min-width: 601px) and (max-width: 1279px) { .nav-arch { display: none; } }
 
   /* HERO */
   #hero {
@@ -111,6 +113,14 @@
   .scroll-cue span { font-family: 'Barlow Condensed', sans-serif; font-size: 0.5rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--white-faint); }
   .scroll-cue::after { content: '↓'; color: var(--red); font-size: 1rem; }
   @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+  /* CENTENARY */
+  #centenary { background: var(--black); text-align: center; padding: 3.2rem 2rem 3.4rem; border-top: 1px solid rgba(200,16,46,0.2); }
+  .cent-label { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(0.84rem, 2.4vw, 0.95rem); font-weight: 400; letter-spacing: 0.4em; text-indent: 0.4em; text-transform: uppercase; color: var(--red); margin-bottom: 1.1rem; }
+  .cent-line { font-family: 'Playfair Display', serif; font-size: clamp(1.4rem, 4.6vw, 2.3rem); font-weight: 700; line-height: 1.3; color: var(--white); }
+  .cent-line span { display: inline-block; }
+  .cent-line em { font-weight: 400; color: var(--white-dim); }
+  .cent-dates { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(0.84rem, 2.4vw, 0.95rem); font-weight: 300; letter-spacing: 0.24em; text-transform: uppercase; color: var(--white-dim); margin-top: 1.2rem; }
 
   /* QUOTE */
   #quote-band { background: var(--red); padding: 3rem 2rem; position: relative; overflow: hidden; }
@@ -193,6 +203,8 @@
   .vr-note { font-family: 'Barlow Condensed', sans-serif; font-size: 0.68rem; font-weight: 300; letter-spacing: 0.1em; color: var(--white-faint); font-style: italic; padding: 0.8rem 1.8rem 1.6rem; }
   .src-link { font-family: 'Barlow Condensed', sans-serif; font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--red); text-decoration: none; border-bottom: 1px solid var(--red-dim); display: inline-block; margin-top: 0.4rem; transition: color 0.2s, border-color 0.2s; }
   .src-link:hover { color: #ff6680; border-color: var(--red); }
+  .src-link[href^="archives.html"] { font-size: 0.78rem; letter-spacing: 0.12em; color: var(--white); border-bottom-color: var(--red); }
+  .src-link[href^="archives.html"]:hover { color: #ff6680; }
 
   /* BIG BEAT */
   #big-beat { background: var(--dark); }
@@ -293,6 +305,7 @@
     <li><a href="#big-beat">The Big Beat</a></li>
     <li><a href="#sources">Sources</a></li>
     <li><a href="stories.html">Stories</a></li>
+    <li class="nav-arch"><a href="archives.html">Archives</a></li>
     <li><a href="#memories">Memories</a></li>
    <li> <a href="#contact">Contact</a></li>
   </ul>
@@ -330,6 +343,13 @@
   <div class="scroll-cue"><span>Scroll</span></div>
 </section>
 
+<!-- CENTENARY -->
+<div id="centenary">
+  <div class="cent-label">The Bob Graf Centenary</div>
+  <p class="cent-line"><span>A Century of Legacy.</span> <span><em>A Lifetime of Music.</em></span></p>
+  <div class="cent-dates">April 16, 1927 &nbsp;–&nbsp; April 16, 2027</div>
+</div>
+
 <!-- QUOTE -->
 <div id="quote-band">
   <blockquote class="quote-text">
@@ -345,7 +365,7 @@
   <div class="about-grid">
     <div class="about-text">
       <p><strong>Bob Graf</strong> was a gifted, soft-toned tenor saxophonist who spent his life immersed in the jazz world of St. Louis, Missouri. Well-known throughout the city's vibrant jazz circles, he possessed a rare quality of tone that those who heard him never forgot.</p>
-      <p>Though he never fully achieved the national fame his talent deserved, Bob left an indelible mark on everyone he played with. He appeared on recordings, performed on Hollywood film sets, and embodied jazz as a living, participatory art form.</p>
+      <p>Though he never fully achieved the national fame his talent deserved, Bob left an indelible mark on everyone he played with. He appeared on recordings, performed on a Hollywood film set, and embodied jazz as a living, participatory art form.</p>
       <p>He died on <strong>August 27, 1981</strong>, far too young at 54. This site is an archive created by his daughter Melodi — dedicated to keeping his memory alive and finding those who remember him.</p>
      
     </div>
@@ -371,7 +391,8 @@
     <div class="tl-item">
       <div class="tl-dot"></div>
       <div class="tl-year">1948</div>
-      <div class="tl-text">Trumpeter <strong>Clark Terry</strong> — a fellow St. Louisan and lifelong friend — recommends the 21-year-old Graf to <strong>Count Basie</strong>. Graf joins Basie's septet in Chicago, one of only two St. Louis musicians in the group. Carlos Gastel heard Graf during the Chicago engagement and connected him to Woody Herman's Third Herd.</div>
+      <div class="tl-text">Graf is advertised at the <strong>Glass Bar</strong> in St. Louis with drummer <strong>Ben Thigpen's</strong> Interracial All Star Combo. The November 26 advertisement prints his name as "Bob Graft."
+        <br><a href="archives.html#venues" class="src-link">View in the Archives &rarr;</a></div>
     </div>
 
     <div class="tl-item">
@@ -383,12 +404,34 @@
     <div class="tl-item">
       <div class="tl-dot"></div>
       <div class="tl-year">1950</div>
-      <div class="tl-text">After the Basie opportunity, Graf joined <strong>Woody Herman's Third Herd</strong> — one of the most forward-looking big bands of the era. He recorded for <strong>Capitol Records</strong> in June 1950, including <em>Sonny Speaks</em>, where he is identified as the featured tenor voice.</div>
+      <div class="tl-text">Trumpeter <strong>Clark Terry</strong> - a fellow St. Louisan and lifelong friend - recommends Graf to <strong>Count Basie</strong>, who hires him for his small group at Chicago's <strong>Brass Rail</strong>. Carlos Gastel hears Graf during the Chicago engagement and connects him to Woody Herman's Third Herd.
+        <br><a href="archives.html#oral-histories" class="src-link">View in the Archives &rarr;</a></div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1950</div>
+      <div class="tl-text">After the Basie opportunity, Graf joined <strong>Woody Herman's Third Herd</strong> — one of the most forward-looking big bands of the era. He took part in the band's 1950 sessions for <strong>Capitol Records</strong>, including <em>Music to Dance To</em>, <em>Starlight Souvenirs</em> and <em>Sonny Speaks</em>, where he is identified as the featured tenor voice.</div>
     </div>
     <div class="tl-item">
       <div class="tl-dot"></div>
       <div class="tl-year">1951</div>
-      <div class="tl-text">Four MGM sides follow in January 1951. He is also a member of <strong>Howard Rumsey's Lighthouse All Stars</strong> at the legendary Lighthouse Café in Hermosa Beach, California.</div>
+      <div class="tl-text">Four sides for <strong>MGM Records</strong> follow with Herman in New York on January 9: <em>Lonesome Gal</em>, <em>Jet</em>, <em>Searchin'</em> and <em>Ninety-Nine Guys</em>.
+        <br><a href="archives.html#recordings" class="src-link">View in the Archives &rarr;</a></div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1953</div>
+      <div class="tl-text">Contemporary newspaper advertisements document Graf's prominence on the St. Louis-area jazz scene. He is billed as "Bob Graf and his All Star Combo" at <strong>Club Imperial</strong> and featured with Johnny Karoly's All-Stars at <strong>Collinsville Park Ballroom</strong>, where he is advertised as an "ex-Woody Herman Star."
+        <br><a href="archives.html#venues" class="src-link">View in the Archives &rarr;</a></div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1956</div>
+      <div class="tl-text">When a <em>Down Beat</em> reader asks what became of Bob Graf, St. Louis writes back. The August 8 letters place him at the <strong>Turf Lounge</strong>, in Washington University Jazz Club concerts, in "A Study in Jazz" at <strong>Westminster College</strong> in Fulton, on side trips with <strong>Ralph Marterie</strong>, and on a few jobs at <strong>Howard Rumsey's Lighthouse</strong> in California. <em>Down Beat</em> later listed the <strong>Lighthouse All-Stars</strong> among his associations.
+        <br><a href="archives.html#press" class="src-link">View in the Archives &rarr;</a></div>
     </div>
 
     <div class="tl-item">
@@ -399,14 +442,35 @@
 
     <div class="tl-item">
       <div class="tl-dot"></div>
+      <div class="tl-year">1957</div>
+      <div class="tl-text"><em>Down Beat</em> reports in April that Graf was home briefly and played the Turf Lounge before heading back to the West Coast, having recently made an LP with <strong>Chet Baker</strong>.
+        <br><a href="archives.html#press" class="src-link">View in the Archives &rarr;</a></div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
       <div class="tl-year">Jan 11, 1958</div>
-      <div class="tl-text">Graf records <strong><em>At Westminster</em></strong> — a live concert at Westminster College in St. Louis, produced by <strong>Robert Koester</strong> for his Delmar label. It becomes the first modern jazz record Koester produces for what would become <strong>Delmark Records</strong>. Reissued on CD in 1992 as part of the Underground Heroes series.</div>
+      <div class="tl-text">Graf records <strong><em>At Westminster</em></strong> - a live concert at Westminster College in Fulton, Missouri, produced by <strong>Robert Koester</strong> for his Delmar label. It becomes the first modern jazz record Koester produces for what would become <strong>Delmark Records</strong>. Reissued on CD in 1992 as part of the Underground Heroes series.</div>
     </div>
 
     <div class="tl-item">
       <div class="tl-dot"></div>
       <div class="tl-year">1958</div>
-      <div class="tl-text">Bob plays saxophone <strong>on the Hollywood set</strong> of <em>The Big Beat</em> (Universal Pictures), starring Gogi Grant and William Reynolds. As a member of <strong>AFM Local 2-197</strong>, his union card opened the Hollywood lot. He is visible on screen — middle row, first seat on the right.</div>
+      <div class="tl-text">In April, Graf is advertised leading his own group at the <strong>Cartwheel</strong> cocktail lounge in St. Louis, with <strong>Bill Schulte</strong> on drums.
+        <br><a href="archives.html#venues" class="src-link">View in the Archives &rarr;</a></div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1958</div>
+      <div class="tl-text">Bob appears as a saxophonist in <strong><em>The Big Beat</em></strong> (Universal Pictures), starring Gogi Grant and William Reynolds. His membership in the <strong>American Federation of Musicians</strong> may have facilitated his participation in the production, although studio and union documentation confirming the circumstances has yet to be located. He is visible on screen in the middle row, first seat on the right, as identified by his family.</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1959</div>
+      <div class="tl-text"><em>The Bob Graf Sessions</em> is reviewed nationally in <em>Billboard</em> and <em>Down Beat</em>. On June 5 Graf is also billed at the Open Air <strong>Bop Hop</strong>, headlined by Chuck Tillman, at St. Joseph's Gardens in St. Louis.
+        <br><a href="archives.html#press" class="src-link">View in the Archives &rarr;</a></div>
     </div>
 
     <div class="tl-item">
@@ -418,13 +482,34 @@
     <div class="tl-item">
       <div class="tl-dot"></div>
       <div class="tl-year">Dec 1959</div>
-     <div class="tl-text">Graf forms a group with guitarist <strong>Grant Green</strong> and pianist <strong>Sam Lazar</strong> for a week-long stand at the <strong>Holy Barbarian</strong> — a beatnik coffee house at 572 De Baliviere in St. Louis. Green was in his formative years before his landmark Blue Note recordings. <a href="https://www.npr.org/2013/01/11/169130324/grant-green-the-holy-barbarian-of-st-louis-jazz" target="_blank" style="color:var(--red);text-decoration:none;border-bottom:1px solid var(--red-dim);">NPR documented this period in a 2013 profile of Grant Green.</a></div>
+     <div class="tl-text">Graf joins organist <strong>Sam Lazar</strong>, guitarist <strong>Grant Green</strong> and drummer <strong>Chauncey Williams</strong> at the <strong>Holy Barbarian</strong> - a beatnik coffee house at 572 De Baliviere in St. Louis. The group was recorded there on December 25, 1959 and February 20, 1960. Green was in his formative years before his landmark Blue Note recordings. <a href="https://www.npr.org/2013/01/11/169130324/grant-green-the-holy-barbarian-of-st-louis-jazz" target="_blank" style="color:var(--red);text-decoration:none;border-bottom:1px solid var(--red-dim);">NPR reviewed the recordings in 2013.</a></div>
       </div>
       
     <div class="tl-item">
       <div class="tl-dot"></div>
+      <div class="tl-year">1961</div>
+      <div class="tl-text">The new <strong>Bob Graf Jazz Quartet</strong> is announced nightly at <strong>Little Nero</strong>, 329 DeBaliviere, with owner Bill Schulte on drums.
+        <br><a href="archives.html#venues" class="src-link">View in the Archives &rarr;</a></div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1963-1964</div>
+      <div class="tl-text"><em>Down Beat</em> reports in May 1963 that Graf is heading a bossa nova-oriented quartet at the <strong>Fallen Angel</strong>. By March 1964 the club at 2841 Gravois is advertising the Bob Graf Jazz Quartet every Friday and Saturday.
+        <br><a href="archives.html#venues" class="src-link">View in the Archives &rarr;</a></div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">Sept 29, 1963</div>
+      <div class="tl-text">Graf is advertised on the bill with <strong>Zoot Sims</strong> for a modern jazz concert and recording session at <strong>Graham Chapel</strong>, Washington University. Ticket holders were promised a 12-inch LP. No recording has been located.
+        <br><a href="archives.html#graham-chapel" class="src-link">View in the Archives &rarr;</a></div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
       <div class="tl-year">1960s</div>
-      <div class="tl-text">Later in the 1960s, Graf played with <strong>Gerry Mulligan</strong>'s big band while remaining active in the St. Louis jazz scene. Graf also worked in a music store through the 1960s and 1970s — repairing instruments and giving impromptu lessons — while never stopping playing.</div>
+      <div class="tl-text">Graf remains active in the St. Louis jazz scene. Later biographies also place him in <strong>Gerry Mulligan</strong>'s big band; research continues. He also worked in a music store through the 1960s and 1970s - repairing instruments and giving impromptu lessons - while never stopping playing.</div>
     </div>
 
     <div class="tl-item">
@@ -502,7 +587,7 @@
       <div class="rec-body">
         <div class="rec-title">Bob Graf at Westminster</div>
         <div class="rec-meta">Delmark Records &nbsp;·&nbsp; Recorded Jan 11, 1958 &nbsp;·&nbsp; CD Reissue 1992</div>
-        <p class="rec-desc">A landmark live recording at Westminster College, St. Louis — the first modern jazz record produced by Robert Koester for what became Delmark Records. Reissued in 1992 as part of the Underground Heroes series.</p>
+        <p class="rec-desc">A landmark live recording at Westminster College in Fulton, Missouri - the first modern jazz record produced by Robert Koester for what became Delmark Records. Reissued in 1992 as part of the Underground Heroes series.</p>
         <a href="https://www.ebay.com/itm/127789873670" target="_blank" class="btn-red">Buy on eBay</a>
       </div>
     </div>
@@ -521,8 +606,8 @@
       <img src="woody-herman.jpg" alt="Woody Herman Orchestra">
       <div class="rec-body">
         <div class="rec-title">Woody Herman — Third Herd</div>
-        <div class="rec-meta">Capitol Records &nbsp;·&nbsp; June 1950 &nbsp;·&nbsp; MGM Records &nbsp;·&nbsp; January 1951</div>
-        <p class="rec-desc">Graf's first documented recordings — eight sides for Capitol in June 1950, four more for MGM in January 1951, with one of the most forward-thinking big bands of the era.</p>
+        <div class="rec-meta">Capitol Records &nbsp;·&nbsp; 1950 &nbsp;·&nbsp; MGM Records &nbsp;·&nbsp; January 1951</div>
+        <p class="rec-desc">Graf's first documented recordings - Capitol sessions in 1950, including Sonny Speaks, Music to Dance To and Starlight Souvenirs, and four sides for MGM in January 1951, with one of the most forward-thinking big bands of the era.</p>
         <a href="https://www.youtube.com/watch?v=I7gtVamJBpU" target="_blank" class="btn-ghost">Listen on YouTube</a>
       </div>
     </div>
@@ -532,7 +617,7 @@
       <div class="rec-body">
         <div class="rec-title">The Bob Graf Sessions</div>
         <div class="rec-meta">Delmar Records &nbsp;·&nbsp; Recorded January &amp; February 1958</div>
-        <p class="rec-desc">Two St. Louis sessions from early 1958 — the Westminster College concert and a February date at a Modern Music gathering — the first modern jazz record produced by Robert Koester for what became Delmark Records.</p>
+        <p class="rec-desc">Two sessions from early 1958 - the Westminster College concert in Fulton and a February 3 date at Peacock Alley in St. Louis - the first modern jazz record produced by Robert Koester for what became Delmark Records.</p>
         <a href="https://www.discogs.com/release/19828105-Bob-Graf-The-Bob-Graf-Sessions" target="_blank" class="btn-ghost">View on Discogs</a>
       </div>
     </div>
@@ -540,8 +625,8 @@
       <img src="grant-green1.jpg" alt="Grant Green — Holy Barbarian, St. Louis 1959">
       <div class="rec-body">
         <div class="rec-title">Grant Green — Holy Barbarian</div>
-        <div class="rec-meta">St. Louis &nbsp;·&nbsp; Recorded December 1959</div>
-        <p class="rec-desc">Bob Graf performed alongside guitarist Grant Green and pianist Sam Lazar at the Holy Barbarian in St. Louis. The set includes John Coltrane's "Blue Train" — placing this scene at the center of the evolving hard bop language of the era.</p>
+        <div class="rec-meta">St. Louis &nbsp;·&nbsp; Recorded December 1959 &amp; February 1960</div>
+        <p class="rec-desc">Bob Graf performed alongside guitarist Grant Green and organist Sam Lazar at the Holy Barbarian in St. Louis. The set includes John Coltrane's "Blue Train" — placing this scene at the center of the evolving hard bop language of the era.</p>
         <a href="https://www.youtube.com/watch?v=ddfIyggPizM" target="_blank" class="btn-ghost">Watch on YouTube</a>
       </div>
     </div>
@@ -558,7 +643,7 @@
     <div class="vr-album-header">
       <div class="vr-album-title">At Westminster</div>
       <div class="vr-album-meta">Delmar / Delmark Records &nbsp;·&nbsp; Recorded January 11, 1958 &nbsp;·&nbsp; CD Reissue 1992 (DD-401)</div>
-      <div class="vr-album-desc">A live concert at Westminster College in St. Louis, produced by Robert Koester — the first modern jazz record for what became Delmark Records. Liner notes by Len Bukowski note Graf's playing displays Lester Young's lyricism while the strength of his tone shows his grasp of the hard bop style. "Street of Dreams" is singled out as his finest recorded solo.</div>
+      <div class="vr-album-desc">A live concert at Westminster College in Fulton, Missouri, produced by Robert Koester - the first modern jazz record for what became Delmark Records. Liner notes by Len Bukowski note Graf's playing displays Lester Young's lyricism while the strength of his tone shows his grasp of the hard bop style. "Street of Dreams" is singled out as his finest recorded solo.</div>
     </div>
     <div class="vr-personnel">
       <div class="vr-sub">Personnel</div>
@@ -577,7 +662,7 @@
     <div class="vr-album-header">
       <div class="vr-album-title">The Bob Graf Sessions</div>
       <div class="vr-album-meta">Delmar Records &nbsp;·&nbsp; Recorded January &amp; February 1958</div>
-      <div class="vr-album-desc">Two St. Louis sessions compiled into one release. Tracks 1–2 are from the Westminster College concert; tracks 3–4 come from a February 1958 recording at a Modern Music gathering with a slightly different lineup. The most complete document of Graf's work as a leader.</div>
+      <div class="vr-album-desc">Two sessions compiled into one release. Tracks 1-2 are from the Westminster College concert in Fulton, Missouri; tracks 3-4 were recorded at Peacock Alley in St. Louis on February 3, 1958, with a slightly different lineup. The most complete document of Graf's work as a leader.</div>
     </div>
     <div class="vr-personnel">
       <div class="vr-sub">Personnel — Tracks 1 &amp; 2 (Westminster College, January 1958)</div>
@@ -590,7 +675,7 @@
       </ul>
     </div>
     <div class="vr-personnel" style="border-top:1px solid rgba(200,16,46,0.1);">
-      <div class="vr-sub">Personnel — Tracks 3 &amp; 4 (Modern Music, St. Louis, February 1958)</div>
+      <div class="vr-sub">Personnel - Tracks 3 &amp; 4 (Peacock Alley, St. Louis, February 1958)</div>
       <ul class="vr-person-list">
         <li><span class="vr-person-name">Bob Graf</span><span class="vr-person-role">Tenor Saxophone — leader</span></li>
         <li><span class="vr-person-name">Jimmy Williams</span><span class="vr-person-role">Piano</span></li>
@@ -612,7 +697,9 @@
       <ul class="vr-person-list">
         <li><span class="vr-person-name">Bev Kelly</span><span class="vr-person-role">Vocals</span></li>
         <li><span class="vr-person-name">Bob Graf</span><span class="vr-person-role">Tenor Saxophone</span></li>
-        <li><span class="vr-person-name">Bob Graf Quartet</span><span class="vr-person-role">Additional personnel unknown. Documentation welcome.</span></li>
+        <li><span class="vr-person-name">James Williams</span><span class="vr-person-role">Piano</span></li>
+        <li><span class="vr-person-name">Lyle Moore</span><span class="vr-person-role">Bass</span></li>
+        <li><span class="vr-person-name">Henry Ettman</span><span class="vr-person-role">Drums</span></li>
       </ul>
     </div>
     <div class="vr-note"><a href="https://www.discogs.com/release/4452606-Bev-Kelly-Bob-Graf-Bob-Graf-Quartet-You-Go-To-My-Head-Bev-Kelly-Sings-With-The-Bob-Graf-Quartet" target="_blank" class="src-link">Discogs — Bev Kelly &amp; Bob Graf Quartet &rarr;</a></div>
@@ -638,8 +725,8 @@
   <div class="vr-album">
     <div class="vr-album-header">
       <div class="vr-album-title">Woody Herman's Third Herd</div>
-      <div class="vr-album-meta">Capitol Records &nbsp;·&nbsp; June 1950 &nbsp;&nbsp;/&nbsp;&nbsp; MGM Records &nbsp;·&nbsp; January 1951</div>
-      <div class="vr-album-desc">Graf's first documented studio recordings — eight sides for Capitol in June 1950 and four for MGM in January 1951. His presence in one of the most forward-thinking big bands of the era speaks unmistakably to his abilities. Jazz writer and BBC broadcaster Steve Voce, in his definitive study of the Herman bands, specifically named Graf as the featured tenorist alongside Bill Harris on the Capitol track "Sonny Speaks," originally composed by Sonny Berman. Down Beat confirmed his place in the band in print as late as 1957, identifying him as "Bobby Graf, former Woody Herman tenor man.".</div>
+      <div class="vr-album-meta">Capitol Records &nbsp;·&nbsp; 1950 &nbsp;&nbsp;/&nbsp;&nbsp; MGM Records &nbsp;·&nbsp; January 1951</div>
+      <div class="vr-album-desc">Graf's first documented studio recordings - Capitol sessions in 1950, including Sonny Speaks, Music to Dance To and Starlight Souvenirs, and four sides for MGM in January 1951: Lonesome Gal, Jet, Searchin' and Ninety-Nine Guys. His presence in one of the most forward-thinking big bands of the era speaks unmistakably to his abilities. Jazz writer and BBC broadcaster Steve Voce, in his definitive study of the Herman bands, specifically named Graf as the featured tenorist alongside Bill Harris on the Capitol track "Sonny Speaks," originally composed by Sonny Berman. Down Beat was still identifying him as "Bobby Graf, former Woody Herman tenor man" in its April 18, 1957 issue (p. 65).</div>
     </div>
     <div class="vr-personnel">
       <div class="vr-sub">Context</div>
@@ -666,8 +753,8 @@
       </div>
     </div>
     <div class="bb-text">
-      <p>In 1958, Bob Graf's union card opened a door no amount of talent alone could unlock. As a member of <strong>Local 2-197 of the American Federation of Musicians</strong>, Graf was among the working musicians required by studio contracts to perform live on Hollywood lots.</p>
-      <p>Universal Pictures came calling for <em>The Big Beat</em> — a musical film starring <strong>Gogi Grant</strong> and <strong>William Reynolds</strong>. Graf traveled to Hollywood and appeared on screen as a performing musician. One of the few moments his talent reached anything close to a national stage.</p>
+      <p>In 1958, Bob Graf appeared on screen in a Hollywood film. He was a member of <strong>Local 2-197 of the American Federation of Musicians</strong>, and that membership may have helped him secure a place in the production. Studio and union documentation confirming the circumstances has yet to be located.</p>
+      <p>The film was Universal Pictures' <em>The Big Beat</em> - a musical starring <strong>Gogi Grant</strong> and <strong>William Reynolds</strong>. Graf traveled to Hollywood and appeared on screen as a performing musician. One of the few moments his talent reached anything close to a national stage.</p>
       <p>Find him exactly where he always was — in the music, present, unhurried. <strong>Middle row. First seat on the right.</strong></p>
       <div class="bb-credits">
         <div class="callout-label">Film Credits</div>
@@ -675,7 +762,7 @@
         <div class="bb-credit-row"><span class="bb-credit-key">Year</span><span>1958</span></div>
         <div class="bb-credit-row"><span class="bb-credit-key">Studio</span><span>Universal Pictures</span></div>
         <div class="bb-credit-row"><span class="bb-credit-key">Starring</span><span>Gogi Grant, William Reynolds</span></div>
-        <div class="bb-credit-row"><span class="bb-credit-key">Bob Graf</span><span>Performing musician — middle row, first seat on the right</span></div>
+        <div class="bb-credit-row"><span class="bb-credit-key">Bob Graf</span><span>Performing musician - middle row, first seat on the right (identified by his family)</span></div>
         <div class="bb-credit-row"><span class="bb-credit-key">Union</span><span>AFM Local 2-197, American Federation of Musicians</span></div>
       </div>
     </div>
@@ -694,7 +781,7 @@
         <div class="src-title">Clark Terry — Smithsonian Jazz Oral History</div>
         <div class="src-pub">Smithsonian Institution &nbsp;·&nbsp; National Museum of American History</div>
         <div class="src-note">Oral history transcript in which Clark Terry, a fellow St. Louisan and lifelong friend of Bob Graf, confirms Graf's connection to the Count Basie organization. An independent primary source held in the Smithsonian's permanent jazz collection.</div>
-        <a href="https://amhistory.si.edu/jazz/Terry-Clark/Clark_Terry_Transcript.pdf" target="_blank" class="src-link">Smithsonian — Clark Terry Transcript &rarr;</a>
+        <a href="https://www.si.edu/media/NMAH/NMAH-AC0808_Clark_Terry_Transcript.pdf#page=79" target="_blank" class="src-link">Smithsonian — Clark Terry Transcript &rarr;</a>
       </div>
     </li>
 
@@ -702,9 +789,9 @@
       <div class="src-num">02</div>
       <div class="src-body">
         <div class="src-title">Buddy DeFranco — Smithsonian Jazz Oral History</div>
-        <div class="src-pub">Smithsonian Institution &nbsp;·&nbsp; National Museum of American History &nbsp;·&nbsp; p. 46</div>
+        <div class="src-pub">Smithsonian Institution &nbsp;·&nbsp; National Museum of American History &nbsp;·&nbsp; p. 47</div>
         <div class="src-note">Oral history transcript in which Buddy DeFranco identifies "Bobby Graf from St. Louis" as the original Count Basie tenor saxophonist before Wardell Gray. A second independent Smithsonian primary source confirming Graf's place in the Basie organization.</div>
-        <a href="https://jazzday.com/media/AC0808_DeFranco_Buddy_Transcript.pdf" target="_blank" class="src-link">Smithsonian — Buddy DeFranco Transcript &rarr;</a>
+        <a href="https://www.si.edu/media/NMAH/NMAH-AC0808_Defranco_Buddy_Transcript.pdf#page=47" target="_blank" class="src-link">Smithsonian — Buddy DeFranco Transcript &rarr;</a>
       </div>
     </li>
     <li class="src-item">
@@ -713,7 +800,7 @@
         <div class="src-title">Grant Green: The 'Holy Barbarian' Of St. Louis Jazz</div>
         <div class="src-pub">NPR &nbsp;·&nbsp; January 11, 2013</div>
         <img src="grant-green1.jpg" alt="Grant Green" class="src-img">
-        <div class="src-note">Documents the Holy Barbarian beatnik coffee house scene in St. Louis and Graf's role alongside Grant Green and Sam Lazar in December 1959. The primary published source confirming Graf's presence in the St. Louis jazz world of this period.</div>
+        <div class="src-note">Documents the Holy Barbarian beatnik coffee house scene in St. Louis and Graf's role alongside Grant Green and Sam Lazar in December 1959. A modern review of the 2012 album release, published more than fifty years after the recordings were made.</div>
         <a href="https://www.npr.org/2013/01/11/169130324/grant-green-the-holy-barbarian-of-st-louis-jazz" target="_blank" class="src-link">NPR — Grant Green: The Holy Barbarian &rarr;</a>
       </div>
     </li>
@@ -787,6 +874,8 @@
     </li>
 
   </ul>
+  <p class="src-note" style="margin-top:2rem;">Contemporary press, oral histories, venue records and recording documentation are gathered on a separate page.</p>
+  <a href="archives.html" class="src-link">Explore the Historical Archives &rarr;</a>
 </section>
 
 <!-- A FATHER'S LOVE -->
@@ -829,6 +918,7 @@
     <div class="sec-label" style="justify-content:center;">Contribute to the Archive</div>
     <h2 class="sec-title">Memories &amp;<br><em>Materials Sought</em></h2>
     <p class="contact-body">Photographs, recordings, programs, and firsthand accounts are actively collected. If you knew Bob Graf — as a musician, colleague, or fan — or have materials from this era of St. Louis jazz, the archive wants to hear from you.</p>
+    <p class="contact-body">The archive is especially seeking the 12-inch LP advertised with the September 29, 1963 concert at Graham Chapel, Washington University; photographs and programs from St. Louis clubs and concerts; and information about recordings or press coverage of Bob Graf from the 1940s through the 1970s.</p>
 
     <form action="https://formspree.io/f/xjgjokoq" method="POST" style="text-align:left;margin-top:1rem;">
 
