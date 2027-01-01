@@ -44,9 +44,9 @@
   .nav-links a { font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase; color: var(--white-dim); text-decoration: none; transition: color 0.25s; }
   .nav-links a:hover, .nav-links a.active { color: var(--red); }
   #hamburger { display: none; background: none; border: none; color: var(--white); font-size: 1.6rem; cursor: pointer; padding: 0.4rem 0.8rem; line-height: 1; }
-  @media (max-width: 600px) {
+  @media (max-width: 1279px) {
     #hamburger { display: block; }
-    .nav-links { display: none !important; flex-direction: column !important; position: absolute; top: 100%; left: 0; right: 0; background: rgba(10,10,10,0.99); border-top: 1px solid rgba(200,16,46,0.3); padding: 0.5rem 0 1rem; z-index: 799; }
+    .nav-links { display: none !important; flex-direction: column !important; max-height: calc(100vh - 4.6rem); overflow-y: auto; position: absolute; top: 100%; left: 0; right: 0; background: rgba(10,10,10,0.99); border-top: 1px solid rgba(200,16,46,0.3); padding: 0.5rem 0 1rem; z-index: 799; }
     .nav-links.nav-open { display: flex !important; }
     .nav-links li { text-align: center; padding: 0.55rem 0; }
     .nav-links a { font-size: 0.8rem; letter-spacing: 0.18em; }
@@ -112,6 +112,15 @@
   .second-line-cta a { font-family: 'Barlow Condensed', sans-serif; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--white); background: var(--red); padding: 0.65rem 1.5rem; text-decoration: none; display: inline-block; margin-top: 0.4rem; transition: background 0.25s; }
   .second-line-cta a:hover { background: #e8132f; }
 
+  .home-link { display: inline-block; font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: var(--white); text-decoration: none; border-bottom: 1px solid var(--red); padding-bottom: 0.1rem; margin-bottom: 1.8rem; transition: color 0.2s; }
+  .home-link:hover { color: #ff6680; }
+  /* BACK TO TOP */
+  #to-top { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 700; min-width: 46px; min-height: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(10,10,10,0.92); border: 1px solid var(--red); color: var(--white); font-family: 'Barlow Condensed', sans-serif; font-size: 0.68rem; letter-spacing: 0.16em; text-indent: 0.16em; text-transform: uppercase; text-decoration: none; line-height: 1.15; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s, background 0.25s; }
+  #to-top span { font-size: 1rem; text-indent: 0; line-height: 1; }
+  #to-top.show { opacity: 1; visibility: visible; }
+  #to-top:hover, #to-top:focus-visible { background: var(--red); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
   /* FOOTER */
   footer { background: var(--black); border-top: 1px solid rgba(200,16,46,0.12); padding: 2rem; text-align: center; }
   .foot-logo { font-family: 'Special Elite', cursive; font-size: 1rem; color: var(--white-faint); margin-bottom: 0.4rem; }
@@ -130,12 +139,13 @@
   }
 </style>
 </head>
-<body>
+<body id="top">
 
 <nav id="mainNav">
   <a href="index.html" class="nav-logo">Bob <span>Graf</span></a>
   <button id="hamburger" aria-label="Open menu" onclick="document.querySelector('.nav-links').classList.toggle('nav-open')">&#9776;</button>
   <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
     <li><a href="index.html#about">About</a></li>
     <li><a href="index.html#timeline">Timeline</a></li>
     <li><a href="index.html#gallery">Gallery</a></li>
@@ -161,6 +171,7 @@
 <!-- PAGE HEADER -->
 <div class="page-header">
   <div class="page-header-inner">
+    <a href="index.html" class="home-link">&larr; Home</a>
     <div class="sec-label">Bob Graf Music Archive</div>
     <h1 class="page-title">Stories</h1>
     <p class="page-desc">From the world Bob Graf moved through &nbsp;·&nbsp; Musicians, venues, and the rooms that heard them</p>
@@ -284,5 +295,15 @@
   });
 </script>
 
+<!-- BACK TO TOP -->
+<a href="#top" id="to-top" aria-label="Back to top"><span aria-hidden="true">&uarr;</span>Top</a>
+<script>
+  (function() {
+    var b = document.getElementById('to-top');
+    function t() { b.classList.toggle('show', window.scrollY > 600); }
+    window.addEventListener('scroll', t, { passive: true });
+    t();
+  })();
+</script>
 </body>
 </html>
